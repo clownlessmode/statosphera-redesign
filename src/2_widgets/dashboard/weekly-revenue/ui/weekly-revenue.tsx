@@ -37,11 +37,10 @@ export default function WeeklyRevenue({
       </CardHeader>
       <CardContent className="flex-1">
         {isLoading ||
-        !data ||
-        !data.data ||
-        !data.data[0].day ||
-        !data.data[0].proceeds ||
-        !data.data[0].day_of_week ? (
+        !data?.data ||
+        !data?.data?.[0]?.day ||
+        !data?.data?.[0]?.proceeds ||
+        !data?.data?.[0]?.day_of_week ? (
           <WeeklyRevenueSkeleton />
         ) : (
           <BarChart
