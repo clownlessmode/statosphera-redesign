@@ -7,12 +7,13 @@ import { EditStore } from "@features/edit-store";
 import { StoreSettings } from "@features/store-settings";
 import { useSession } from "@entities/session";
 import { ROLES } from "@shared/constants/roles";
+import { SendStoreAccount } from "@features/send-store-account";
 
 export const columns: ColumnDef<Store>[] = [
   {
     id: "actions",
-    size: 64,
-    maxSize: 64,
+    size: 96,
+    maxSize: 96,
     cell: ({ row }) => {
       const { session } = useSession();
       const canEditStore =
@@ -25,6 +26,7 @@ export const columns: ColumnDef<Store>[] = [
         <div className="flex items-center" onClick={(e) => e.stopPropagation()}>
           {isNightStore && <StoreSettings store={store} />}
           {canEditStore && <EditStore store={store} />}
+          {canEditStore && <SendStoreAccount store={store} />}
         </div>
       );
     },

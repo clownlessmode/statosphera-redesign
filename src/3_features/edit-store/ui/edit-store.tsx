@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Pencil } from "lucide-react";
 
 import { Button } from "@shared/ui/button";
+import { Input } from "@shared/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -15,6 +16,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
+  FormMessage,
 } from "@shared/ui/form";
 import {
   Select,
@@ -25,15 +27,16 @@ import {
 } from "@shared/ui/select";
 import {
   Store,
-  STORE_CHANNEL,
   STORE_CHANNEL_OPTIONS,
-  STORE_STATUS,
   STORE_STATUS_OPTIONS,
+  STORE_STATUS,
+  STORE_CHANNEL,
 } from "@entities/store/config";
 
 import { useEditStoreController } from "../api/controller";
 import { StoreFormValues } from "../model/use-form";
 import { useEditStoreForm } from "../model/use-form";
+import { toast } from "sonner";
 
 interface EditStoreProps {
   store: Store;
@@ -49,17 +52,41 @@ export const EditStore = ({ store }: EditStoreProps) => {
       form.reset({
         storeCondition: store.storeCondition as STORE_STATUS,
         channel: store.channel as STORE_CHANNEL,
+        district: store.district,
+        store: store.storeName,
+        emailStore: store.emailStore,
+        phoneStore: store.phoneStore,
+        openingHours: store.openingHours,
+        operatingMode: store.operatingMode,
       });
     }
   }, [open, store]);
 
   const handleSubmit = (values: StoreFormValues) => {
-    updateStore({
-      idStore: store.idStore,
-      storeCondition: values.storeCondition,
-      channel: values.channel,
-    });
-    setOpen(false);
+    updateStore(
+      {
+        idStore: store.idStore,
+        storeCondition: values.storeCondition,
+        channel: values.channel,
+        district: values.district,
+        store: values.store,
+        emailStore: values.emailStore,
+        phoneStore: values.phoneStore,
+        openingHours: values.openingHours,
+        operatingMode: values.operatingMode,
+      },
+      {
+        onSuccess: () => {
+          setOpen(false);
+        },
+        onError: (error) => {
+          toast.error(
+            error.response?.data?.message ||
+              "Ошибка при редактировании магазина",
+          );
+        },
+      },
+    );
   };
 
   return (
@@ -110,6 +137,7 @@ export const EditStore = ({ store }: EditStoreProps) => {
                         </SelectContent>
                       </Select>
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -137,6 +165,93 @@ export const EditStore = ({ store }: EditStoreProps) => {
                         </SelectContent>
                       </Select>
                     </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="district"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Район</FormLabel>
+                    <FormControl>
+                      <Input {...field} value={field.value ?? ""} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="store"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Магазин</FormLabel>
+                    <FormControl>
+                      <Input {...field} value={field.value ?? ""} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="emailStore"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Почта</FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        type="email"
+                        value={field.value ?? ""}
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="phoneStore"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Телефон</FormLabel>
+                    <FormControl>
+                      <Input {...field} type="tel" value={field.value ?? ""} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="openingHours"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Часы работы</FormLabel>
+                    <FormControl>
+                      <Input {...field} value={field.value ?? ""} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="operatingMode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Режим работы</FormLabel>
+                    <FormControl>
+                      <Input {...field} value={field.value ?? ""} />
+                    </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
