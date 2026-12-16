@@ -4,4 +4,10 @@ export type UpdateStoreDto = {
   idStore: number;
   storeCondition: STORE_STATUS;
   channel: STORE_CHANNEL;
+  district: string;
+  store: string;
+  emailStore: string;
+  phoneStore: string;
+  openingHours: string;
+  operatingMode: string;
 };

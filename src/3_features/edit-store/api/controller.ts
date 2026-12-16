@@ -16,7 +16,7 @@ export const useEditStoreController = () => {
     },
     onError: (error) => {
       if (error.response?.data) {
-        return `Произошла ошибка: ${error.response.data.message}`;
+        return `Произошла ошибка: ${error.response?.data?.message}`;
       }
       return "Произошла ошибка при обновлении магазина";
     },
