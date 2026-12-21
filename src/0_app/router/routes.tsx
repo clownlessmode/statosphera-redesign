@@ -40,7 +40,7 @@ import { Farmers } from "@pages/farmers";
 import { Forest } from "@pages/forest";
 import { NightStores } from "@pages/night-stores";
 import { Review } from "@pages/reviews";
-import { Attendance } from "@pages/attendance";
+//import { Attendance } from "@pages/attendance";
 import { Projects } from "@pages/projects";
 import { ProjectPage } from "@pages/projects/ui/project-page/project-page";
 import { Testtt } from "@pages/testtt/api/night-entries";
@@ -131,7 +131,7 @@ export const ROUTES_PATH = {
 
   //Отзывы
   REVIEWS: "/reviews",
-  ATTENDANCE: "/attendance",
+  //ATTENDANCE: "/attendance",
   // Служебные страницы
   NOT_FOUND: "*",
   FORBIDDEN: "/forbidden",
@@ -558,7 +558,7 @@ export const ROUTES: RouteConfig[] = [
     ],
     allowedRoles: [ROLES.ADMIN],
   },
-  {
+  /*{
     path: ROUTES_PATH.ATTENDANCE,
     variant: "private",
     element: <Attendance />,
@@ -566,7 +566,7 @@ export const ROUTES: RouteConfig[] = [
     label: "Посещаемость",
     allowedRoles: [ROLES.ADMIN],
     allowedUsers: [191, 101],
-  },
+  },*/
   {
     path: ROUTES_PATH.TESTTT,
     variant: "private",
