@@ -23,7 +23,7 @@ import {
   ChartBarStacked,
   TreePine,
   MessageCircle,
-  PersonStanding,
+  //PersonStanding,
   BellPlus,
   Shield,
   FilePen,
@@ -179,12 +179,12 @@ const Sidebar = ({
             2739, 101, 2812, 2869, 2870, 124, 10, 192, 2871, 2872, 2873, 2874,
           ].includes(session?.idUser ?? -1),
       },
-      {
+      /*{
         title: "Посещаемость",
         url: ROUTES_PATH.ATTENDANCE,
         icon: PersonStanding,
         disabled: session?.role !== ROLES.ADMIN,
-      },
+      },*/
       {
         title: "Ночные посещения",
         url: ROUTES_PATH.TESTTT,
