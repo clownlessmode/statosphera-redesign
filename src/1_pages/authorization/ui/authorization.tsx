@@ -1,5 +1,5 @@
 import { ThemeSwitcher } from "@features/theme-switcher/theme-switcher";
-import { Logotype } from "@shared/ui/logotype";
+import { Logotype } from "@features/new-year";
 import { Link } from "react-router";
 import { AuthorizationCard } from "@widgets/authorization-card";
 import { SidebarProvider } from "@shared/ui/sidebar";

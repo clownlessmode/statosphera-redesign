@@ -1,0 +1,76 @@
+.new-year-snow {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .new-year-snow span:nth-child(n + 11) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .new-year-snow {
+    display: block;
+  }
+
+  .new-year-snow span {
+    position: absolute;
+    top: -10px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--foreground) 45%, #99cff8);
+    opacity: 0.26;
+    animation: new-year-fall linear infinite;
+  }
+
+  .new-year-snow span:nth-child(3n) {
+    width: 7px;
+    height: 7px;
+    opacity: 0.16;
+  }
+}
+
+@keyframes new-year-fall {
+  50% {
+    transform: translate(12px, 50dvh);
+  }
+  to {
+    transform: translate(-4px, calc(100dvh + 12px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Разные периоды по осям дают плавные дуги без остановок в углах. */
+  .new-year-gift {
+    animation-name: gift-horizontal, gift-vertical;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+  }
+
+  .new-year-gift:is(:focus-visible, :active) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes gift-horizontal {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: calc(100% + 2.5rem - 100dvw) 0;
+  }
+}
+
+@keyframes gift-vertical {
+  from {
+    transform: translateY(0) rotate(-3deg);
+  }
+  to {
+    transform: translateY(calc(100% + 2.5rem - 100dvh)) rotate(3deg);
+  }
+}

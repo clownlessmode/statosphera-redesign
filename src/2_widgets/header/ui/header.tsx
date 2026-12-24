@@ -1,3 +1,4 @@
+import { Garland } from "@features/new-year";
 import { FC } from "react";
 
 import { SidebarTrigger, useSidebar } from "@shared/ui/sidebar";
@@ -35,7 +36,8 @@ const Header: FC<Props> = ({ title, actions, isAdmin }) => {
           }}
         />
       )}
-      <div className="flex flex-row justify-between items-center gap-2">
+      <div className="relative flex flex-row justify-between items-center gap-2">
+        <Garland />
         <div className="flex flex-row items-center gap-1 sm:gap-2">
           {session && <> {isMobile && <SidebarTrigger size="icon" />}</>}
           {title && (
