@@ -1,4 +1,4 @@
-import { Logotype } from "@shared/ui/logotype";
+import { Logotype } from "@features/new-year";
 import {
   BookOpenIcon,
   DollarSign,
