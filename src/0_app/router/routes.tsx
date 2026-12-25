@@ -30,7 +30,7 @@ import { Rfm } from "@pages/rfm/ui/rfm";
 import { Settings } from "@pages/settings";
 import { DemocracyPage } from "@pages/democracy";
 import { IM } from "@pages/im";
-import { Monitoring } from "@pages/monitoring";
+//import { Monitoring } from "@pages/monitoring";
 import { Unload } from "@pages/unload";
 import { IMReport } from "@pages/im-report";
 import { FarmerProfile } from "@pages/farmer/profile";
@@ -39,11 +39,11 @@ import { FarmerApplications } from "@pages/farmer/applications";
 import { Farmers } from "@pages/farmers";
 import { Forest } from "@pages/forest";
 import { NightStores } from "@pages/night-stores";
-import { Review } from "@pages/reviews";
+//import { Review } from "@pages/reviews";
 //import { Attendance } from "@pages/attendance";
 import { Projects } from "@pages/projects";
 import { ProjectPage } from "@pages/projects/ui/project-page/project-page";
-import { Testtt } from "@pages/testtt/api/night-entries";
+//import { Testtt } from "@pages/testtt/api/night-entries";
 import { AdminMailing } from "@pages/admin/admin-mailing";
 import { AdminUsers } from "@pages/admin/admin-users";
 import { Resources } from "@pages/resources";
@@ -403,7 +403,7 @@ export const ROUTES: RouteConfig[] = [
       ),
     ],
   },
-  {
+  /*{
     path: ROUTES_PATH.MONITORING,
     variant: "private",
     element: <Monitoring />,
@@ -414,7 +414,7 @@ export const ROUTES: RouteConfig[] = [
         (role) => role !== ROLES.FARMER && role !== ROLES.FOREST,
       ),
     ],
-  },
+  },*/
   {
     path: ROUTES_PATH.GRILL,
     variant: "private",
@@ -547,7 +547,7 @@ export const ROUTES: RouteConfig[] = [
     layout: Sidebar,
     label: "Ночные магазины",
   },
-  {
+  /*{
     path: ROUTES_PATH.REVIEWS,
     variant: "private",
     element: <Review />,
@@ -558,7 +558,7 @@ export const ROUTES: RouteConfig[] = [
     ],
     allowedRoles: [ROLES.ADMIN],
   },
-  /*{
+  {
     path: ROUTES_PATH.ATTENDANCE,
     variant: "private",
     element: <Attendance />,
@@ -566,14 +566,14 @@ export const ROUTES: RouteConfig[] = [
     label: "Посещаемость",
     allowedRoles: [ROLES.ADMIN],
     allowedUsers: [191, 101],
-  },*/
+  },
   {
     path: ROUTES_PATH.TESTTT,
     variant: "private",
     element: <Testtt />,
     layout: Sidebar,
     label: "Ночные посещения",
-  },
+  },*/
   {
     path: ROUTES_PATH.PROJECT,
     variant: "private",
