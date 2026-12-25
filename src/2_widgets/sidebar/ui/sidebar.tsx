@@ -4,7 +4,7 @@ import {
   DollarSign,
   FileChartColumn,
   FileChartPieIcon,
-  Globe,
+  //Globe,
   // FileQuestion,
   Ham,
   Heart,
@@ -22,13 +22,13 @@ import {
   ChartLine,
   ChartBarStacked,
   TreePine,
-  MessageCircle,
+  //MessageCircle,
   //PersonStanding,
   BellPlus,
   Shield,
   FilePen,
   File,
-  DoorOpen,
+  //DoorOpen,
   Lightbulb,
   MailWarning,
   Mail,
@@ -169,7 +169,7 @@ const Sidebar = ({
         url: ROUTES_PATH.LOYALTY,
         icon: Heart,
       },
-      {
+      /*{
         title: "Отзывы",
         url: ROUTES_PATH.REVIEWS,
         icon: MessageCircle,
@@ -179,17 +179,17 @@ const Sidebar = ({
             2739, 101, 2812, 2869, 2870, 124, 10, 192, 2871, 2872, 2873, 2874,
           ].includes(session?.idUser ?? -1),
       },
-      /*{
+      {
         title: "Посещаемость",
         url: ROUTES_PATH.ATTENDANCE,
         icon: PersonStanding,
         disabled: session?.role !== ROLES.ADMIN,
-      },*/
+      },
       {
         title: "Ночные посещения",
         url: ROUTES_PATH.TESTTT,
         icon: DoorOpen,
-      },
+      },*/
       {
         title: "Проекты",
         url: ROUTES_PATH.PROJECTS,
@@ -200,11 +200,11 @@ const Sidebar = ({
         url: ROUTES_PATH.IM,
         icon: ShoppingBag,
       },
-      {
+      /*{
         title: "Мониторинг сетей",
         url: ROUTES_PATH.MONITORING,
         icon: Globe,
-      },
+      },*/
       {
         title: "Ночные магазины",
         url: ROUTES_PATH.NIGHT_STORES,
